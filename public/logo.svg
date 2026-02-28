@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="scanlines">
+      <feTurbulence type="fractalNoise" baseFrequency="0 0.5" numOctaves="1" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="circle-clip">
+      <circle cx="100" cy="100" r="90"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="#0a0f0a" stroke="#00ff41" stroke-width="2" filter="url(#glow)"/>
+
+  <!-- Scanlines overlay -->
+  <rect x="10" y="10" width="180" height="180" fill="none" clip-path="url(#circle-clip)">
+    <pattern id="scan" x="0" y="0" width="2" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="2" fill="rgba(0,255,65,0.03)"/>
+    </pattern>
+  </rect>
+  <rect x="10" y="10" width="180" height="180" fill="url(#scan)" clip-path="url(#circle-clip)"/>
+
+  <!-- Inner ring -->
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#00ff41" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Letter A - bold terminal style -->
+  <text
+    x="100"
+    y="138"
+    text-anchor="middle"
+    font-family="'Courier New', Courier, monospace"
+    font-size="110"
+    font-weight="bold"
+    fill="#00ff41"
+    filter="url(#glow)"
+    letter-spacing="-2"
+  >A</text>
+
+  <!-- Cursor blinking effect hint -->
+  <rect x="115" y="140" width="10" height="3" fill="#00ff41" opacity="0.8" filter="url(#glow)"/>
+
+  <!-- Corner bracket decorations -->
+  <g stroke="#00ff41" stroke-width="1.5" fill="none" opacity="0.6">
+    <!-- Top-left bracket -->
+    <polyline points="28,42 28,28 42,28"/>
+    <!-- Top-right bracket -->
+    <polyline points="158,28 172,28 172,42"/>
+    <!-- Bottom-left bracket -->
+    <polyline points="28,158 28,172 42,172"/>
+    <!-- Bottom-right bracket -->
+    <polyline points="172,158 172,172 158,172"/>
+  </g>
+
+  <!-- Small decorative dots at cardinal points -->
+  <circle cx="100" cy="14" r="2" fill="#00ff41" opacity="0.5"/>
+  <circle cx="186" cy="100" r="2" fill="#00ff41" opacity="0.5"/>
+  <circle cx="100" cy="186" r="2" fill="#00ff41" opacity="0.5"/>
+  <circle cx="14" cy="100" r="2" fill="#00ff41" opacity="0.5"/>
+
+  <!-- Terminal prompt line at bottom -->
+  <text x="100" y="178" text-anchor="middle" font-family="'Courier New', monospace" font-size="9" fill="#00ff41" opacity="0.5">~/portfolio</text>
+</svg>
